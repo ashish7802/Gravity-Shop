@@ -155,7 +155,10 @@ export const POST = withErrorHandler(async (req: Request) => {
     throw new ApiError("Invalid items in cart", 400);
   }
 
-  const origin = req.headers.get("origin") || "http://localhost:3000";
+  const origin =
+    req.headers.get("origin") ||
+    new URL(req.url).origin ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
   const stripeSecret = process.env.STRIPE_SECRET_KEY;
   const isRealStripe = stripeSecret && !stripeSecret.includes("dummy") && !stripeSecret.includes("placeholder");
 
